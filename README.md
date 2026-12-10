@@ -57,6 +57,7 @@ You need Git and Git LFS before cloning so that the weights are downloaded corre
 
 Create a folder to put the project in and run:
 ```powershell
+cd <YOUR LOCAL FOLDER LOCATION>
 git lfs install
 git clone https://github.com/CyberAlasad/CYSE499-AI-assignment2-bert-sentiment
 cd CYSE499-AI-assignment2-bert-sentiment
