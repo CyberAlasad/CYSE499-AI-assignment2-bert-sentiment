@@ -131,7 +131,7 @@ Expected public accuracy: 92.25%
 ## 5. Reproduce Part 2 without retraining
 1. Open **stage2_notebook.ipynb** in jupyter notebook
 2. Make sure the kernel selected in the top right is **"Python (Sentiment A2)"**
-3. Run the first code cell, it loads the submitted part 1 model_checkpoint and does the testing.
+3. Run the first code cell, it loads the submitted part 1 model_checkpoint and does the testing. Once again you might need to run it twice in a row 
 4. Run the second code cell which displays the hidden accuracy, confusion matrix, and an example mistake
 5. Check the generated "hidden_test_predictions.csv". It should have: 600 rows, 2 columns: id, predicted_label
 
