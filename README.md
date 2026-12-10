@@ -80,6 +80,8 @@ If you're using a GPU you need to install the CUDA-enabled PyTorch:
 # Testing if it sees the GPU
 .\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
 ```
+You should see "True" if you are using a GPU, "False" if not.
+
 
 ## 3. Open it with jupyter notebook:
 
@@ -91,10 +93,39 @@ cd
 ```
 
 # 4. Reproduce it without retraining:
-1. In Jupyter notebook: start a fresh Kernel and scroll down to "START HERE TO REPRODUCE THE PUBLIC TEST RESULTS"
-2. Run the cell thats under "Evaluating against public_test.csv". This loads the saved model and tokenizer under model_checkpoint/
-3. Run the following cell under "Calculate Public Accuracy and show confusion matrix" It displays the accuracy, confusion matrix, and example mistakes.
-4. Check the generated "public_test_predictions.csv". It should have: 400 rows, 2 columns: id, predicted_label
+1. After opening Jupyter Notebook using the code above, open "stage1_notebook.ipynb
+2. Make sure the kernel selected in the top right is Python (Sentiment A2)
+3. Scroll down to "START HERE TO REPRODUCE THE PUBLIC TEST RESULTS"
+4. Run the cell thats under "Evaluating against public_test.csv". This loads the saved model and tokenizer under model_checkpoint/
+5. Run the following cell under "Calculate Public Accuracy and show confusion matrix" It displays the accuracy, confusion matrix, and example mistakes.
+6. Check the generated "public_test_predictions.csv". It should have: 400 rows, 2 columns: id, predicted_label
 
-___
+
+## Common Errors and fixes
+
+### "No Module named pandas" when running "Evaluating against public_test.csv", or another missing package
+
+- Ensure the Jupyter notebook is using "Python (Sentiment A2) Kernel from this projects .venv
+
+If its still missing rerun:
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+Then restart the Kernel
+
+### The saved model cannot be loaded
+
+Run this command inside the cloned project folder to download the weights:
+```powershell
+git lfs pull
+```
+Then check that "model_checkpoint/" contains the weights, "config.json", and tokenizer files.
+
+### CUDA availability prints False when you have a GPU
+Check again that you installed the CUDA enabled PyTorch build using this command:
+```powershell
+.\.venv\Scripts\python.exe -m pip install --force-reinstall --no-deps torch==2.9.1+cu126 --index-url https://download.pytorch.org/whl/cu126
+
+```
+Restart the kernel after installation. If it still prints False, run nvidia-smi in PowerShell to check whether Windows detects your NVIDIA GPU and driver.
 
