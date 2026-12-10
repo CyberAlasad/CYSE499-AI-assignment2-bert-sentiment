@@ -95,7 +95,7 @@ From the project folder run:
 1. After opening Jupyter Notebook using the code above, open "stage1_notebook.ipynb
 2. Make sure the kernel selected in the top right is Python (Sentiment A2)
 3. Scroll down to "START HERE TO REPRODUCE THE PUBLIC TEST RESULTS"
-4. Run the cell thats under "Evaluating against public_test.csv". This loads the saved model and tokenizer under model_checkpoint/. Note: you might get a warning saying:IProgress not found please update jupyter. This will not affect anything at all and you should wait for it to say "Saved 400 predictions"
+4. Run the cell thats under "Evaluating against public_test.csv". This loads the saved model and tokenizer under model_checkpoint/. Note: you might get a warning saying:IProgress not found please update jupyter, this will not affect much HOWEVER you might need to re-run the cell a second time.
 5. Run the following cell under "Calculate Public Accuracy and show confusion matrix" It displays the accuracy, confusion matrix, and example mistakes.
 6. Check the generated "public_test_predictions.csv". It should have: 400 rows, 2 columns: id, predicted_label
 
