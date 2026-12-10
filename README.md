@@ -56,6 +56,8 @@ My development was on python 3.11 on a Windows device with an RTX 3070, i7-12700
 You need Git and Git LFS before cloning so that the weights are downloaded correctly. Go to the project folder and run:
 ```powershell
 git lfs install
+git clone https://github.com/CyberAlasad/CYSE499-AI-assignment2-bert-sentiment
+cd CYSE499-AI-assignment2-bert-sentiment
 git lfs pull
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
