@@ -53,7 +53,9 @@ BERT was selected using validation results before public evaluation. Additional 
 
 My development was on python 3.11 on a Windows device with an RTX 3070, i7-12700K, and 32GB of DDR4 RAM. The scripts select CUDA if available.
 
-You need Git and Git LFS before cloning so that the weights are downloaded correctly. Go to the project folder and run:
+You need Git and Git LFS before cloning so that the weights are downloaded correctly.
+
+Create a folder to put the project in and run:
 ```powershell
 git lfs install
 git clone https://github.com/CyberAlasad/CYSE499-AI-assignment2-bert-sentiment
