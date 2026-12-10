@@ -38,7 +38,7 @@ Some important information:
 | Model | Validation Balanced Accuracy | Epoch # |
 | --- | --- | --- |
 | BERT | 97.22% | 1 |
-| DistilBERT | 84.72 | 1 |
+| DistilBERT | 84.72% | 1 |
 
 BERT ended up having a 92.25% accuracy on public_test.csv file. with this confusion matrix:
 
@@ -51,41 +51,50 @@ BERT was selected using validation results before public evaluation. Additional 
 
 # Setup
 
+## 1. Download the project and install the packages
+
 My development was on python 3.11 on a Windows device with an RTX 3070, i7-12700K, and 32GB of DDR4 RAM. The scripts select CUDA if available.
 
 You need Git and Git LFS before cloning so that the weights are downloaded correctly.
 
 Create a folder to put the project in and run:
 ```powershell
-cd <YOUR LOCAL FOLDER LOCATION>
+cd "C:\path\to\your\folder"
 git lfs install
-git clone https://github.com/CyberAlasad/CYSE499-AI-assignment2-bert-sentiment
+git clone https://github.com/CyberAlasad/CYSE499-AI-assignment2-bert-sentiment.git
 cd CYSE499-AI-assignment2-bert-sentiment
 git lfs pull
+
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m ipykernel install --user --name sentiment-a2 --display-name "Python (Sentiment A2)"
 ```
 
+## 2. Enable GPU support
+
 If you're using a GPU you need to install the CUDA-enabled PyTorch:
 ```powershell
-.\.venv\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install --force-reinstall --no-deps torch==2.9.1+cu126 --index-url https://download.pytorch.org/whl/cu126
 
-# Testing:
+# Testing if it sees the GPU
 .\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
 ```
 
-## how to reproduce it without retraining:
-1. Open stage1_notebook.ipynb in VSCode and select the project environment or the Sentiment A2 kernel I installed right above.
-2. Start a new Kernel and run the cell thats under "Evaluating against public_test.csv". This imports the dependencies and runs the model and tokenizer under model_checkpoint/
-3. Run the following cell under "Calculate Public Accuracy and show confusion matrix" to score the predictions and you can see the mistakes.
+## 3. Open it with jupyter notebook:
+
+From the project folder run:
+
+```powershell
+cd 
+.\.venv\Scripts\python.exe -m jupyter notebook
+```
+
+# 4. Reproduce it without retraining:
+1. In Jupyter notebook: start a fresh Kernel and scroll down to "START HERE TO REPRODUCE THE PUBLIC TEST RESULTS"
+2. Run the cell thats under "Evaluating against public_test.csv". This loads the saved model and tokenizer under model_checkpoint/
+3. Run the following cell under "Calculate Public Accuracy and show confusion matrix" It displays the accuracy, confusion matrix, and example mistakes.
 4. Check the generated "public_test_predictions.csv". It should have: 400 rows, 2 columns: id, predicted_label
 
-
-## To run it with jupyterlab:
-```powershell
-.\.venv\Scripts\python.exe -m jupyter lab
-```
 ___
 
